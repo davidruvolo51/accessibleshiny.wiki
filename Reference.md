@@ -7,6 +7,7 @@ The following functions are available in this package.
 | [`datatable`](#datatable) | Generate a responsive, accessible data table
 
 <span id="datatable" />
+
 ## datatable
 
 The `datatable` function creates an accessible, responsive table from a dataset. The function returns a shiny tagList object which can be used in shiny applications or markdown documents. This function can also be used as an html table generator and the output can be written to file. This function takes the following arguments.
