@@ -69,7 +69,11 @@ tbl <- datatable(id = "iris", data = iris, options = list(asHTML = T))
 writeLines(as.character(tbl), "~/Desktop/iris_table.html")
 ```
 
-Here is an example on using this function in a shiny app
+Here is an example on using this function in a shiny app and styling the table using the pre-defined css classes. This example will output the entire `iris` dataset as well as apply the following styles. 
+
+- set all values in column 2 to red and right align them
+- all values in column 5 will be centered, italicized and uppercased
+- all cells with the value `0.2` will be made blue
 
 ```r
 
