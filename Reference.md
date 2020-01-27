@@ -25,6 +25,8 @@ The `datatable` function creates an accessible, responsive table from a dataset.
 
 ### Examples
 
+Here are few basic examples on how to use this function.
+
 ```r
 # default usage with id
 datatable(data = iris)
@@ -39,4 +41,29 @@ datatable(id = "iris", data = iris, options = list(asHTML = T))
 # using function as an html generator
 tbl <- datatable(id = "iris", data = iris, options = list(asHTML = T))
 writeLines(as.character(tbl), "~/Desktop/iris_table.html")
+```
+
+Here is an example on using this function in a shiny app
+
+```r
+
+library(shiny)
+library(accessibleshiny)
+
+# ui
+ui <- tagList(
+    tags$body(
+         uiOutput("table")
+    )
+)
+
+# server
+server <- function(input, output, session) {
+    output$table <- renderUI({
+        datatable(data = iris, id = "iris", caption = "Iris Dataset")
+    })
+}
+
+# run
+shinyApp(ui, server)
 ```
