@@ -83,11 +83,14 @@ ui <- tagList(
           "#iris .column-2 {
               color: red;
               text-align: right;
-          }"
+          }",
           "#iris .column-5 {
               text-align: center;
               text-transform: uppercase;
               font-style: italic;
+          }",
+          "#iris td[data-value='0.2'] {
+              color: blue;
           }"
         )
     ),
