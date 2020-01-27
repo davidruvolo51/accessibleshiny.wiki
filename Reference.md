@@ -18,6 +18,8 @@ The `datatable` function creates an accessible, responsive table from a dataset.
 - `id`: A unique id for the table (required)
 - `css`: A character string of css name(s) to render in the table element
 - `caption`: A short description (1-2 lines) for the table (optional)
+- `style`: a list of options that control the appearance of the table
+    - `rowHighlighting`: when true, will apply row highlighting to odd even rows only (to be updated)
 - `options`: A list of options to pass on to the render table
      - `responsive`: a logical arg for turning on/off the rendering of additional elements for a responsive tables (default = FALSE)
     - `rowHeaders` a logical argument when true sets the first cell of every row as a header element (default = FALSE).
