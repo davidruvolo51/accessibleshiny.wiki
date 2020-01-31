@@ -3,9 +3,16 @@ In this guide, you can find all of the information on developing the `accessible
 ## Contents
 
 1. [Required Tools](#tools)
-
-
-Use the `dev` branch for all development work, make all of the changes, and submit a new pull request.
+2. [Installing Packages](#installing-packages)
+3. [Static Assets](#static-assets)
+    a. [Editing](#static-assets-editing)
+    b. [Building](#static-assets-building)
+4. [About the functions](#about-the-functions)
+5. [Adding new features](#adding-new-features)
+6. [Creating Documentation](#creating-documentation)
+7. [Unit Testing](#unit-testing)
+8. [Building the R Package](#building-the-r-package)
+9. [Committing to Github](#committing-to-github)
 
 <span id="tools" />
 
@@ -35,7 +42,9 @@ yarn -v
 parcel --version
 ```
 
-### Installing packages
+<span id="installing-packages" />
+
+## Installing packages
 
 This R package uses the following npm packages.
 
@@ -52,23 +61,73 @@ cd inst/assets/
 npm run install
 ```
 
+Installing the packages will take a few moments.
 
-## Editing and Building Static Assets
+## Editing Static Assets
 
-All of the scss files are located in the `src` folder. Open the scss file of your choice, make edits, and save. 
+So what are static assets? The term *static assets* &mdash;or dependency&mdash; refers to any file that is used by a function in the package. At the moment, this package uses a single `css` file for the datable function. However, this will change as more functions are added and when javascript is introduced for managing attributes and events.
 
-When all changes are ready, run the build script in `package.json` file.
+For each component, there is a corresponding css file that provides some basic stylings (very minimal). When the function is called in a shiny application, a `<link>` call is added to the document head. Since there is only one component, only one file is loaded. As more components are developed, all css files will be compiled into a single file as this will eliminate the need for extra requests on page load. 
+ 
+In the `inst/assets` folder, all `scss` files are located in the `src` folder. Use these files to modify current styles or add new ones. Open the scss file of your choice, make edits, and save. 
+
+**It should be noted that modifications to these files should be made on the `dev` branch or on a new one.**
+
+<span id="building-static-assets" />
+
+## Building Static Assets
+
+When all modifications are made, run the `build` script. 
 
 ```bash
-npm run build
+yarn build
 ```
 
-## Build in the package
+The build script compiles all of the `scss` files into minified css (i.e., `*.min.css`) files. During this process, all scss will be converted to css. All css properties will receive additional vendor prefixes (where applicable) and then the styles will be saved to minified file (condensed code, comments removed, etc). 
 
-The package can be built in Rstudio or in the terminal. Here are the commands for running in the terminal.
+<span id="about-the-functions" />
+
+## About the functions
+
+<span id="adding-new-features" />
+
+## Adding new features
+
+<span id="creating-documentation" />
+
+## Creating Documentation
+
+TBD
+
+<span id="unit-testing" />
+
+## Unit Testing
+
+TBD
+
+<span id="building-the-r-package" />
+
+## Building the R package
+
+The package can be built in Rstudio or in the terminal. In Rstudio, you can use the `devtools` package.
+
+```r
+install.packages("devtools")
+devtools::build()
+devtools::install()
+```
+
+If you are running in the terminal, you can use the following command. Make sure you run them from the parent folder where the r package exists (i.e., in `Documents/R/mypackages/` instead of `Documents/R/mypackages/accessibleshiny/`
 
 ```bash
-cd path/to/parent/dir  # one level up from the package dir
 R CMD build accessibleshiny
-R CMD install accesibleshiny_[version].tar.gz
+R CMD install accesibleshiny_0.1.0.tar.gz
 ```
+
+Check the version number before running the `install` command.
+
+<span id="committing-to-github" />
+
+## Committing to Github
+
+TBD
