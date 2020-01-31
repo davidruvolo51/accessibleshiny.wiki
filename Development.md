@@ -89,6 +89,26 @@ The build script compiles all of the `scss` files into minified css (i.e., `*.mi
 
 ## About the functions
 
+This section provides a bit more detail on the thinking behind the functions and their structure. See the [Reference](Reference) wiki for information on how to use each function.
+
+Each function is structured in a similar manner and there may be many levels to a function. There is a primary function and a series of helper functions. As an example, let's look at the `datatable` function.
+
+```
+datatable()
+    - datatable_css()
+    - build_head()
+    - build_body()
+        - cell_attributes()
+    - datatable_dependencies()
+```
+
+
+The idea behind each function is to have a primary function that is built on a series of helper functions. Rather than having one long script, each function has a set of secondary function that renders or processes an element of the larger component. In the example above, the `datatable` function uses the functions `build_header` and `build_body`. The header function returns the html markup for table header (`<thead>`) and the body function returns the html for the `<tbody>`. The function `datatable_css` updates the classnames of the `<table>` element and the dependencies function loads the css file into the application (if applicable). Within each secondary function, there may also tertiary functions that are used to further evaluate subelements. The `cell_attributes` function returns appropriate css classnames of each cell based on the cell value. This allows for further styling of data at the cell level.
+
+All levels below the primary function are "modularized" in a list object. I have called this object `*-helpers`. For example, the `datatable` function has the helper object `datatable-helpers`. This serves a few purposes. By modularizing helper functions, it eliminates namespace crowding and reduces potential conflicts between functions. This also means that helper objects and be named in a similar way. For example, in the latest component `radios`, there's a function that prepares the data into the write shape (i.e., `prep_data`). In future components, there will also be a function called `prep_data` but shape the data differently. Since these functions are modularized into their own list, there will be no conflicts and the function names are easier to recall.
+
+These functions are also saved into separate files. The primary function is saved into it's own file (`datatable.R`) and the helper functions are stored in another file (`helpers-datatable.R`). Documentation for helper functions is not required for the end-user documentation (generated using `roxygen2`) as these functions are not exported into the namespace. However, it is still important to notate your code for other collaborators. (i.e., use `#` instead of `#'`).
+
 <span id="adding-new-features" />
 
 ## Adding new features
