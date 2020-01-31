@@ -5,8 +5,8 @@ In this guide, you can find all of the information on developing the `accessible
 1. [Required Tools](#tools)
 2. [Installing Packages](#installing-packages)
 3. [Static Assets](#static-assets)
-    a. [Editing](#static-assets-editing)
-    b. [Building](#static-assets-building)
+    1. [Editing](#static-assets-editing)
+    2. [Building](#static-assets-building)
 4. [About the functions](#about-the-functions)
 5. [Adding new features](#adding-new-features)
 6. [Creating Documentation](#creating-documentation)
@@ -16,7 +16,7 @@ In this guide, you can find all of the information on developing the `accessible
 
 <span id="tools" />
 
-## Required Tools  
+## Required Tools
 
 There are a number of npm packages used in this project. These packages help managing and optimizing static assets that are used by functions in this package. For example, the all styles are written in `scss`, run through a css prefixes, and then compiled into minified css files. To use these tools, you will need to install a few things.
 
@@ -112,6 +112,8 @@ These functions are also saved into separate files. The primary function is save
 <span id="adding-new-features" />
 
 ## Adding new features
+
+TBD
 
 <span id="creating-documentation" />
 
