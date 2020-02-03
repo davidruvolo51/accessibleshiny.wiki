@@ -1,4 +1,4 @@
-In this guide, you can find all of the information on developing the `accessibleshiny` package. 
+In this guide, you can find all of the information on developing the `accessibleshiny` package. If anything is unclear, feel free to open a new issue.
 
 ## Contents
 
@@ -18,13 +18,13 @@ In this guide, you can find all of the information on developing the `accessible
 
 ## Required Tools
 
-There are a number of npm packages used in this project. These packages help managing and optimizing static assets that are used by functions in this package. For example, the all styles are written in `scss`, run through a css prefixes, and then compiled into minified css files. To use these tools, you will need to install a few things.
+There are a number of npm packages used in this project. These packages help manage and optimize static assets used in this package. For example, the all styles are written in `scss`, run through a css prefixes, and then compiled into minified css files. 
 
-Here's a list of tools.
+To use these tools on your local machine, you will need to install a few things.
 
 - A terminal: On macOS, I really like [iTerm2](https://iterm2.com).
 - [Node.js and npm](https://nodejs.org): download and run the latest installers
-- [Parceljs](https://parceljs.org/getting_started.html): Parcel is an application bundler. This allows us to compile assets using any number of rpm packages. Alternatively, there's webpack, gulp, etc.
+- [Parceljs](https://parceljs.org/getting_started.html): Parcel is an application bundler. This allows us to compile assets using any number of npm packages. Alternatively, there's webpack, gulp, etc.
 - [Yarn](https://yarnpkg.com) (optional): Yarn, like npm, is a package manager.
 
 Once nodejs and npm are installed, you can use npm to install parceljs.
@@ -52,9 +52,9 @@ This R package uses the following npm packages.
 - `autoprefixer`
 - `sass`
 
-These dependencies are listed in the `package.json` file located here: `inst/assets`. This file contains a record of version numbers of the packages used, configurations for the dependencies, and some general information about the project. 
+These dependencies are listed in the `package.json` file located at `inst/assets`. This file contains a record of version numbers of the packages used, configurations for the dependencies, and some general information about the project. 
 
-To begin developing the static assets, you will need to install the dependencies listed in the `package.json` file. You will only need to do this once (or if you accidentally the folder). 
+To begin working on the static assets, you will need to install the dependencies listed in the `package.json` file. You will only need to do this once (or if you accidentally the folder). 
 
 ```bash
 cd inst/assets/
@@ -65,13 +65,15 @@ Installing the packages will take a few moments.
 
 ## Editing Static Assets
 
-So what are static assets? The term *static assets* &mdash;or dependency&mdash; refers to any file that is used by a function in the package. At the moment, this package uses a single `css` file for the datable function. However, this will change as more functions are added and when javascript is introduced for managing attributes and events.
+So what are static assets? The term *static assets* &mdash;or dependency&mdash; refers to any file that is used by a function in the package. This may be images, css files, or javascript libraries. At the moment, this package uses a single `css` file for the datable function. However, this will change as more functions are added and when javascript is introduced for managing attributes and events.
 
-For each component, there is a corresponding css file that provides some basic stylings (very minimal). When the function is called in a shiny application, a `<link>` call is added to the document head. Since there is only one component, only one file is loaded. As more components are developed, all css files will be compiled into a single file as this will eliminate the need for extra requests on page load. 
+For each component, there is a corresponding css file that provides some basic stylings (very minimal). When the function is called in a shiny application, a `<link>` call is added to the document head. 
+
+> Since there is only one component, only one file is loaded. As more components are developed, all css files will be compiled into a single file as this will eliminate the need for extra requests on page load. 
  
 In the `inst/assets` folder, all `scss` files are located in the `src` folder. Use these files to modify current styles or add new ones. Open the scss file of your choice, make edits, and save. 
 
-**It should be noted that modifications to these files should be made on the `dev` branch or on a new one.**
+**It should be noted that modifications to these files should be made on the `dev` branch or on any other non-master branch.**
 
 <span id="building-static-assets" />
 
@@ -84,6 +86,8 @@ yarn build
 ```
 
 The build script compiles all of the `scss` files into minified css (i.e., `*.min.css`) files. During this process, all scss will be converted to css. All css properties will receive additional vendor prefixes (where applicable) and then the styles will be saved to minified file (condensed code, comments removed, etc). 
+
+As more components are added, it is likely that the build scripts will change or new ones will need to be written. Check back here for the latest development information.
 
 <span id="about-the-functions" />
 
@@ -102,7 +106,6 @@ datatable()
     - datatable_dependencies()
 ```
 
-
 The idea behind each function is to have a primary function that is built on a series of helper functions. Rather than having one long script, each function has a set of secondary function that renders or processes an element of the larger component. In the example above, the `datatable` function uses the functions `build_header` and `build_body`. The header function returns the html markup for table header (`<thead>`) and the body function returns the html for the `<tbody>`. The function `datatable_css` updates the classnames of the `<table>` element and the dependencies function loads the css file into the application (if applicable). Within each secondary function, there may also tertiary functions that are used to further evaluate subelements. The `cell_attributes` function returns appropriate css classnames of each cell based on the cell value. This allows for further styling of data at the cell level.
 
 All levels below the primary function are "modularized" in a list object. I have called this object `*-helpers`. For example, the `datatable` function has the helper object `datatable-helpers`. This serves a few purposes. By modularizing helper functions, it eliminates namespace crowding and reduces potential conflicts between functions. This also means that helper objects and be named in a similar way. For example, in the latest component `radios`, there's a function that prepares the data into the write shape (i.e., `prep_data`). In future components, there will also be a function called `prep_data` but shape the data differently. Since these functions are modularized into their own list, there will be no conflicts and the function names are easier to recall.
@@ -113,7 +116,11 @@ These functions are also saved into separate files. The primary function is save
 
 ## Adding new features
 
-TBD
+Before adding a new features or components, open a new issue detailing what you would like to add.
+
+For new components, follow the summary provided in [About the Functions](#about-the-functions). New static assets should be added in `inst/assets/src/` and in the appropriate subfolder (i.e., `scss`, `js`, `images`, etc.). If new plugins are added, make sure the changes are noted in the documentation along with installation or configuration instructions.
+
+Any changes to existing components should be noted in the issue. Make all the modifications and submit a pull request for testing.
 
 <span id="creating-documentation" />
 
@@ -152,4 +159,6 @@ Check the version number before running the `install` command.
 
 ## Committing to Github
 
-TBD
+There are two main branches to this GitHub repository: `master` and `dev`. The `master` branch is the finalized (working) code. The `dev` branch is reserved for developing new features, revising current components, or other edits. You may also create your own branch and open a pull request to the `dev` branch. Make sure local copies are current with the `dev` and/or `master` branch. 
+
+When you are ready to push changes to the `dev` branch. Open a pull request. Provide a summary of the changes and examples for testing (if applicable; possibly better as a unit test).
