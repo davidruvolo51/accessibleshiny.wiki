@@ -19,11 +19,13 @@ The `datatable` function creates an accessible, responsive table from a dataset.
 - `css`: A character string of css name(s) to render in the table element
 - `caption`: A short description (1-2 lines) for the table (optional)
 - `style`: a list of options that control the appearance of the table
+    - `enabled`: when `TRUE` (default), all styling will be applied (i.e., css attributes updated, dependencies loaded, etc.). Use `FALSE` to display everything. Doing so will override all other styling options.
     - `rowHighlighting`: when true, will apply row highlighting to odd even rows only (to be updated)
 - `options`: A list of options to pass on to the render table
      - `responsive`: a logical arg for turning on/off the rendering of additional elements for a responsive tables (default = FALSE)
     - `rowHeaders` a logical argument when true sets the first cell of every row as a header element (default = FALSE).
-    `asHTML`: a logical argument when true will render cell values as html elements (default = FALSE)
+    - `asHTML`: a logical argument when true will render cell values as html elements (default = FALSE)
+    - `loadDependency`: when TRUE (default), the css file is loaded into the `head` of the current html document (i.e., shiny app, markdown file, etc.). Using `enabled = TRUE`, will override any option defined here.
 
 ### CSS Reference
 
