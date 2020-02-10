@@ -99,14 +99,18 @@ Each function is structured in a similar manner and there may be many levels to 
 
 ```
 datatable()
-    - datatable_css()
+    - defaults
+        - style
+        - options
+    - validate_props()
+    - load_dependencies()
+    - set_table_attributes()
+    - sets_cell_css()
     - build_head()
     - build_body()
-        - cell_attributes()
-    - datatable_dependencies()
 ```
 
-The idea behind each function is to have a primary function that is built on a series of helper functions. Rather than having one long script, each function has a set of secondary function that renders or processes an element of the larger component. In the example above, the `datatable` function uses the functions `build_header` and `build_body`. The header function returns the html markup for table header (`<thead>`) and the body function returns the html for the `<tbody>`. The function `datatable_css` updates the classnames of the `<table>` element and the dependencies function loads the css file into the application (if applicable). Within each secondary function, there may also tertiary functions that are used to further evaluate subelements. The `cell_attributes` function returns appropriate css classnames of each cell based on the cell value. This allows for further styling of data at the cell level.
+The idea behind each function is to have a primary function that is built on a series of helper functions. Rather than having one long script, each function has a set of secondary function that renders or processes an element of the larger component. In the example above, the `datatable` function uses the functions `build_header` and `build_body`. The header function returns the html markup for table header (`<thead>`) and the body function returns the html for the `<tbody>`. The function `set_table_attributes` updates the classname and id attributes of the `<table>` element and the dependencies function loads the css file into the application (if applicable). Within each secondary function, there may also tertiary functions that are used to further evaluate subelements. The `set_cell_css` function returns appropriate css classnames of each cell based on the cell value. This allows for further styling of data at the cell level.
 
 All levels below the primary function are "modularized" in a list object. I have called this object `*-helpers`. For example, the `datatable` function has the helper object `datatable-helpers`. This serves a few purposes. By modularizing helper functions, it eliminates namespace crowding and reduces potential conflicts between functions. This also means that helper objects and be named in a similar way. For example, in the latest component `radios`, there's a function that prepares the data into the write shape (i.e., `prep_data`). In future components, there will also be a function called `prep_data` but shape the data differently. Since these functions are modularized into their own list, there will be no conflicts and the function names are easier to recall.
 
@@ -126,13 +130,20 @@ Any changes to existing components should be noted in the issue. Make all the mo
 
 ## Creating Documentation
 
-TBD
+Documentation is important for end user and other developers. Any function that is exported (i.e., listed in the `NAMESPACE` file), should have `roxygen2` style documentation. See the [Introduction to roxygen2](https://cran.r-project.org/web/packages/roxygen2/vignettes/roxygen2.html) guide on CRAN for getting started. All helper functions do not have to be included in the package documentation, but should have detailed code comments. Alternatively, this GitHub wiki might serve as a good option for providing documentation on the helper functions.
 
 <span id="unit-testing" />
 
 ## Unit Testing
 
-TBD
+Writing unit tests is a great way to ensure functions return a value(s) of interest. This package uses unit testing to evaluate the html markup of the all ui components using the `testthat` package. All tests are located in the `tests/testthat/` directory. In the test directory, there is a file for each component that contains all of the unit tests for that component. These tests evaluate the assignment of the html markup based on example input values. To run the tests, see the file `testthat.R`.
+
+All components should have unit tests written. Here are few tips for getting started.
+
+1. Open an existing test file or create a new one
+2. New test that files must start with `test-*.R` (replace `*` with the component's function name)
+3. For every option defined in the component, there should be at least one unit test that evaluates the output. For example, if you have an option for rendering a caption to an element. There should be a test that reads the html markup to ensure the caption is and isn't there (depending on the option set).
+4. Make sure each test has information about what is being evaluated (i.e., code comments will do; in the future, we may want to add another wiki page).
 
 <span id="building-the-r-package" />
 
@@ -150,7 +161,7 @@ If you are running in the terminal, you can use the following command. Make sure
 
 ```bash
 R CMD build accessibleshiny
-R CMD install accesibleshiny_0.1.0.tar.gz
+R CMD install accesibleshiny_0.1.2.tar.gz
 ```
 
 Check the version number before running the `install` command.
