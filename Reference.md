@@ -37,17 +37,17 @@ There are a number of options available for formatting cells. This includes sele
 
 Here is a list of some of the cell-level classes. This is not a complete list as it depends on the class of the input value. The structure of the css classes follow a standard structure (`datatype-*`). Use `tolower(class(x))` to find out what value is returned in `datatype-*`.
 
-- `NULL`: when the class is `NULL`, the css `datatype-null value-null` is returned
-- `NaN`: when the class is `NaN`, the css `datatype-nan value-nan` is returned
-- `NA`: when the class is `NA`, the css `datatype-na value-na` is returned
-- `numeric`: when the class is `numeric`, the css `datatype-numeric` plus one of the following is returned
-    - `positive: when the value is `> 0`, `value-positive` is returned
-    - `negative`: when the value is `< 0`, `value-negative` is returned
-    - `0`: when the value is `== 0`, `value-zero` is returned
-    - `unknown`: if the value cannot be evaluated, `value-unknown` is returned
-- `logical`: when the class is `logical`, the css `datatype-logical` is returned with one of the following
-    - `FALSE`: when `false`, `value-false` is returned
-    - `TRUE`: when `true`, `value-true` is returned
+**Table. Complete CSS Class Reference**
+
+| r `class()` |  css classes\*
+| :---        | :------
+| `NULL`      | `datatype-null value-null`
+| `NaN`       | `datatype-nan value-nan`
+| `NA`        | `datatype-na value-na
+| `numeric`   | `datatype-numeric value-positive`<br/> `datatype-numeric value-negative` <br/> `datatype-numeric value-zero`
+| `logical`   | `datatype-logical value-true`<br/> `datatype-logical value-false`
+
+\***Note:** Depending on the data value, the `value-*` may differ.
 
 For all other cases, run paste0("datatype-", tolower(class(x))`. See the example app at the end of the next section for using these classes.
 
