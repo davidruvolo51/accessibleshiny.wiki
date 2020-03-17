@@ -1,3 +1,6 @@
+
+> The project is under active development. These guides are subject to change.
+
 Welcome to the accessibleshiny wiki. Here are the current guides about the package.
 
 - [Development](./Development): read the instructions for getting started with development
