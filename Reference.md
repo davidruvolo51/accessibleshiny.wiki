@@ -4,13 +4,27 @@ The following functions are available in this package.
 
 | Function Name | Description
 | :-------      |  :----
+| [`use_accessibleshiny`](#use_accessibleshiny) | Loads package dependencies into shiny ui
 | [`datatable`](#datatable) | Generate a responsive, accessible data table
+
+<span id="use_accessibleshiny" />
+
+## use_accessibleshiny
+
+The `use_accessibleshiny` function is used to load all html dependencies into a shiny application. Call anywhere in your shinyapp (ideally at the top).
+
+```r
+ui <- tagList(
+    accessibleshiny::use_accessibleshiny(),
+    ...
+)
+```
 
 <span id="datatable" />
 
 ## datatable
 
-The `datatable` function creates an accessible, responsive table from a dataset. The function returns a shiny tagList object which can be used in shiny applications or markdown documents. This function can also be used as an html table generator and the output can be written to file. This function takes the following arguments.
+The `datatable` function creates an accessible, responsive table from any dataset. The function returns a shiny tagList object which can be used in shiny applications or markdown documents. This function can also be used as an html table generator and the output can be written to file. This function takes the following arguments.
 
 ### Arguments
 
@@ -19,13 +33,11 @@ The `datatable` function creates an accessible, responsive table from a dataset.
 - `css`: A character string of css name(s) to render in the table element
 - `caption`: A short description (1-2 lines) for the table (optional)
 - `style`: a list of options that control the appearance of the table
-    - `enabled`: when `TRUE` (default), all styling will be applied (i.e., css attributes updated, dependencies loaded, etc.). Use `FALSE` to display everything. Doing so will override all other styling options.
-    - `rowHighlighting`: when true, will apply row highlighting to odd even rows only (to be updated)
+    - `row_highlighting`: when true, will apply row highlighting to odd even rows only (to be updated)
 - `options`: A list of options to pass on to the render table
-     - `responsive`: a logical arg for turning on/off the rendering of additional elements for a responsive tables (default = FALSE)
-    - `rowHeaders` a logical argument when true sets the first cell of every row as a header element (default = FALSE).
-    - `asHTML`: a logical argument when true will render cell values as html elements (default = FALSE)
-    - `loadDependency`: when TRUE (default), the css file is loaded into the `head` of the current html document (i.e., shiny app, markdown file, etc.). Using `enabled = TRUE`, will override any option defined here.
+     - `responsive`: a logical arg for turning on/off the rendering of additional elements for a responsive tables (default = TRUE)
+    - `row_headers` a logical argument when true sets the first cell of every row as a header element (default = FALSE).
+    - `html_escape`: when `TRUE`, cell content will be rendered as characters. Use `FALSE` to render as HTML elements. (default = TRUE)
 
 ### CSS Reference
 
@@ -41,15 +53,72 @@ Here is a list of some of the cell-level classes. This is not a complete list as
 
 | r `class()` |  css classes\*
 | :---        | :------
-| `NULL`      | `datatype-null value-null`
-| `NaN`       | `datatype-nan value-nan`
-| `NA`        | `datatype-na value-na
 | `numeric`   | `datatype-numeric value-positive`<br/> `datatype-numeric value-negative` <br/> `datatype-numeric value-zero`
 | `logical`   | `datatype-logical value-true`<br/> `datatype-logical value-false`
 
 \***Note:** Depending on the data value, the `value-*` may differ.
 
 For all other cases, run paste0("datatype-", tolower(class(x))`. See the example app at the end of the next section for using these classes.
+
+### Rendering Tables in Shiny
+
+At the moment, there are no custom rendering functions as there are functions available in the shiny package. I would recommend using: `renderUI`/`uiOutput` or `insertUI`. I prefer the later as the first method will wrap content in a `<div>`, which can create spacing issues and adds another element that isn't entirely accessible.
+
+**`renderUI` & `uiOutput`**
+
+```r
+library(shiny)
+
+# ui
+ui <- tagList(
+    accessibleshiny::use_accessibleshiny(),
+    tags$h1("Datatable Example"),
+    uiOutput("tbl")
+)
+
+# server
+server <- function(input, output) {
+    output$tbl <- renderUI({
+        accessibleshiny::datatable(
+            data = iris[1:25, ],
+            caption = "Iris Dataset"
+        )
+    })
+}
+
+# app
+shinyApp(ui, server)
+```
+
+**`insertUI`**
+
+```r
+library(shiny)
+
+# ui
+ui <- tagList(
+    accessibleshiny::use_accessibleshiny(),
+    tags$main(id = "main",
+       tags$h1("Datatable Example")
+    )
+)
+
+# server
+server <- function(input, output) {
+    tbl<- accessibleshiny::datatable(
+        data = iris[1:25, ],
+        caption = "Iris Dataset"
+    )
+    insertUI(
+        selector = "#main",
+        where = "beforeend",
+        ui = tbl
+    )
+}
+
+# app
+shinyApp(ui, server)
+```
 
 ### Examples
 
@@ -63,11 +132,11 @@ datatable(data = iris)
 datatable(data = iris, id = "iris-table", css = "dark-theme")
 
 # setting options
-datatable(id = "iris", data = iris, options = list(responsive = FALSE))
-datatable(id = "iris", data = iris, options = list(asHTML = T))
+datatable(data = iris, options = list(responsive = FALSE))
+datatable(data = iris, caption = "Iris Dataset", style = list(row_highlighting = FALSE))
 
 # using function as an html generator
-tbl <- datatable(id = "iris", data = iris, options = list(asHTML = T))
+tbl <- datatable(data = iris, id = "iris", options = list(responsive = FALSE))
 writeLines(as.character(tbl), "~/Desktop/iris_table.html")
 ```
 
@@ -100,16 +169,15 @@ ui <- tagList(
           }"
         )
     ),
-    tags$body(
-         uiOutput("table")
+    tags$main(id = "main,
+       tags$h1("Datatable Example")
     )
 )
 
 # server
 server <- function(input, output, session) {
-    output$table <- renderUI({
-        datatable(data = iris, id = "iris", caption = "Iris Dataset")
-    })
+    t <- accessibleshiny::datatable(data = iris, id = "iris", caption = "Iris Dataset")
+    insertUI("#main","beforeend", t)
 }
 
 # run
