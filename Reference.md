@@ -36,6 +36,7 @@ The `datatable` function creates an accessible, responsive table from any datase
     - `row_highlighting`: when true, will apply row highlighting to odd even rows only (to be updated)
 - `options`: A list of options to pass on to the render table
      - `responsive`: a logical arg for turning on/off the rendering of additional elements for a responsive tables (default = TRUE)
+    - `caption_below`: a logical argument to position the table caption above or below the table.
     - `row_headers` a logical argument when true sets the first cell of every row as a header element (default = FALSE).
     - `html_escape`: when `TRUE`, cell content will be rendered as characters. Use `FALSE` to render as HTML elements. (default = TRUE)
 
